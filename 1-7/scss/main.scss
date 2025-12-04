@@ -1,0 +1,176 @@
+@import 'variables';
+@import 'buttons';
+
+
+// ЗАДАНИЕ 1
+
+.container {
+  font-family: $font-family;
+  font-size: $font-size;
+}
+
+h1 {
+  color: $primary-color;
+}
+
+p {
+  color: $text-color;
+  font-size: $font-size;
+}
+
+
+// ЗАДАНИЕ 2
+
+.nav {
+  .nav-menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    .nav-item {
+      a {
+        color: #333;
+        text-decoration: none;
+
+        &:hover {
+          color: $primary-color;
+          text-decoration: underline;
+        }
+      }
+
+      &--active {
+        a {
+          color: $primary-color;
+          font-weight: bold;
+        }
+      }
+    }
+  }
+}
+
+// ЗАДАНИЕ 4
+
+@mixin box-shadow(
+  $x: 0px,
+  $y: 2px,
+  $blur: 4px,
+  $color: rgba(0, 0, 0, 0.1)
+) {
+  box-shadow: $x $y $blur $color;
+}
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cards-container {
+  @include flex-center;
+}
+
+.card {
+  @include box-shadow(2px, 4px, 8px, rgba(0, 0, 0, 0.2));
+}
+
+
+// ЗАДАНИЕ 5
+
+%message-base {
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 4px;
+  border: 1px solid transparent;
+}
+
+.alert-success {
+  @extend %message-base;
+  background-color: #e8f8f2;
+  border-color: #2ecc71;
+  color: #2ecc71;
+}
+
+.alert-warning {
+  @extend %message-base;
+  background-color: #fff8e6;
+  border-color: #f1c40f;
+  color: #f1c40f;
+}
+
+.alert-error {
+  @extend %message-base;
+  background-color: #fdecea;
+  border-color: #e74c3c;
+  color: #e74c3c;
+}
+
+
+// ЗАДАНИЕ 6: математические операции
+
+$container-width: 1200px;
+$base-height: 100px;
+$gap: 20px;
+$base-font-size: 16px;
+
+.blocks-container {
+  width: $container-width;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $gap;
+}
+
+.block {
+  background-color: #f3f3f3;
+  padding: 15px;
+  border: 1px solid #ccc;
+}
+
+
+.block-half {
+  width: $container-width * 0.5; 
+}
+
+.block-third {
+  width: $container-width / 3; 
+}
+
+.block-two-thirds {
+  width: $container-width * (2/3); 
+}
+
+
+
+.block-high {
+  height: $base-height * 2; 
+}
+
+.block-low {
+  height: $base-height * 0.5; 
+}
+
+
+
+.block h3 {
+  font-size: $base-font-size * 1.5; 
+}
+
+
+
+
+// ЗАДАНИЕ 7: вложенные свойства
+
+.text-content {
+  font: {
+    family: Arial, sans-serif;
+    size: 16px;
+    weight: normal;
+    line-height: 1.5;
+  }
+
+  margin: {
+    top: 10px;
+    bottom: 10px;
+    left: 15px;
+    right: 15px;
+  }
+}
